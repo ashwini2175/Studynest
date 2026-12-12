@@ -1,24 +1,57 @@
+
 require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const pool = require('./src/config/db');
 
+// Import routes
+const authRoutes = require('./src/routes/auth.routes');
+const roomsRoutes = require('./src/routes/rooms.routes');
+const bookingsRoutes = require('./src/routes/bookings.routes');
+
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
-app.get('/api/rooms', async (req, res) => {
+// Health check
+app.get('/', (req, res) => {
+    res.json({
+        message: 'Welcome to StudyNest API'
+    });
+});
+
+// Database health check
+app.get('/api/health', async (req, res) => {
     try {
-        const result = await pool.query(
-            'SELECT * FROM rooms WHERE is_active = true ORDER BY id'
-        );
-        res.json(result.rows);
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Server error' });
+        await pool.query('SELECT 1');
+
+        res.json({
+            message: 'Database connected successfully'
+        });
+    } catch (error) {
+        console.error('Database health error:', error);
+
+        res.status(500).json({
+            message: 'Database connection failed'
+        });
     }
 });
 
+// API routes
+app.use('/api/auth', authRoutes);
+app.use('/api/rooms', roomsRoutes);
+app.use('/api/bookings', bookingsRoutes);
+
+// Start server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is missing from environment variables');
+}
+
+app.listen(PORT, () => {
+    console.log(`StudyNest server running on port ${PORT}`);
+});

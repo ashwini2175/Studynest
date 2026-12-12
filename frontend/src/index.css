@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Tailwind's preflight already resets margin/padding/box-sizing.
+   A manual `* { margin:0; padding:0 }` here is unlayered, so it beats
+   every Tailwind spacing utility (p-*, m-*, space-*) and breaks layouts. */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background-color: #F5F6FC;
+    color: #172044;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+:focus-visible {
+    outline: 2px solid #6366F1;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Smooth interactions */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* Better scrollbar */
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F1F2F9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C7C9E8;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8276D9;
+}
+
+/* Selection */
+::selection {
+    background: #DDD9FF;
+    color: #3430A8;
+}
